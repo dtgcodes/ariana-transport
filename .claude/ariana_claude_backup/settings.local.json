@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//Users/izharulhak/Herd/**)",
+      "Bash(composer create-project *)",
+      "Bash(php --version)",
+      "Bash(mv /Users/izharulhak/Herd/arianatransport/.claude /tmp/ariana_claude_backup && composer create-project laravel/laravel /Users/izharulhak/Herd/arianatransport --prefer-dist 2>&1 | tail -20)"
+    ]
+  }
+}
