@@ -9,8 +9,9 @@
             <div>
                 <div class="detail-row"><span class="detail-label">Job Number</span><span class="detail-value" style="font-weight:700;">{{ $vehicleTransportJob->job_number }}</span></div>
                 <div class="detail-row"><span class="detail-label">Customer</span><span class="detail-value">{{ $vehicleTransportJob->customer->customer_name ?? '-' }}</span></div>
-                <div class="detail-row"><span class="detail-label">Vehicle</span><span class="detail-value">{{ $vehicleTransportJob->vehicle_make }} {{ $vehicleTransportJob->vehicle_model }} {{ $vehicleTransportJob->vehicle_year }}</span></div>
+                <div class="detail-row"><span class="detail-label">Vehicle</span><span class="detail-value">{{ $vehicleTransportJob->vehicle_make }} {{ $vehicleTransportJob->vehicle_model }} {{ $vehicleTransportJob->vehicle_year }}{{ $vehicleTransportJob->vehicle_color ? ' ('.$vehicleTransportJob->vehicle_color.')' : '' }}</span></div>
                 <div class="detail-row"><span class="detail-label">VIN</span><span class="detail-value">{{ $vehicleTransportJob->vin ?? '-' }}</span></div>
+                @if($vehicleTransportJob->vehicle_vin_extra)<div class="detail-row"><span class="detail-label">Vehicle Info</span><span class="detail-value" style="font-size:12px;color:#64748b;">{{ $vehicleTransportJob->vehicle_vin_extra }}</span></div>@endif
                 <div class="detail-row"><span class="detail-label">Registration</span><span class="detail-value">{{ $vehicleTransportJob->registration_number ?? '-' }}</span></div>
             </div>
             <div>

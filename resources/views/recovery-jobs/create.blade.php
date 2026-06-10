@@ -19,7 +19,7 @@
                     <label class="form-label">VIN</label>
                     <div style="display:flex;gap:6px;">
                         <input type="text" name="vin" id="vin" class="form-control" maxlength="17" value="{{ old('vin') }}" placeholder="17-char VIN" style="text-transform:uppercase;">
-                        <button type="button" class="btn btn-secondary" onclick="decodeVin()" id="vinDecodeBtn" title="Auto-fill vehicle details from VIN"><i class="fas fa-magnifying-glass"></i> Decode</button>
+                        <button type="button" class="btn btn-secondary" onclick="decodeVin()" id="vinDecodeBtn" title="Auto search VIN (NHTSA)"><i class="fas fa-magnifying-glass"></i> Auto Search</button>
                     </div>
                     <small id="vinDecodeStatus" style="color:#64748b;"></small>
                 </div>
