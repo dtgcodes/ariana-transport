@@ -24,13 +24,32 @@
                 <div class="form-group"><label class="form-label">Color</label><input type="text" name="vehicle_color" id="vehicle_color" class="form-control" value="{{ old('vehicle_color') }}" placeholder="e.g. White"></div>
                 <div class="form-group"><label class="form-label">Registration Number</label><input type="text" name="registration_number" class="form-control" value="{{ old('registration_number') }}"></div>
                 <div class="form-group" style="grid-column:span 3;"><label class="form-label">Vehicle Info (from VIN search)</label><input type="text" name="vehicle_vin_extra" id="vehicle_vin_extra" class="form-control" value="{{ old('vehicle_vin_extra') }}" placeholder="Body class, drive type, engine, etc." readonly></div>
-                <div class="form-group"><label class="form-label">Pickup Location</label><input type="text" name="pickup_location" class="form-control" value="{{ old('pickup_location') }}"></div>
-                <div class="form-group"><label class="form-label">Delivery Location</label><input type="text" name="delivery_location" class="form-control" value="{{ old('delivery_location') }}"></div>
                 <div class="form-group"><label class="form-label">Driver</label><select name="driver_id" class="form-control form-select"><option value="">Select Driver</option>@foreach($drivers as $d)<option value="{{ $d->id }}" {{ old('driver_id')==$d->id?'selected':'' }}>{{ $d->driver_name }}</option>@endforeach</select></div>
                 <div class="form-group"><label class="form-label">Truck</label><select name="fleet_vehicle_id" class="form-control form-select"><option value="">Select Truck</option>@foreach($vehicles as $v)<option value="{{ $v->id }}" {{ old('fleet_vehicle_id')==$v->id?'selected':'' }}>{{ $v->vehicle_number }} — {{ $v->plate_number }}</option>@endforeach</select></div>
                 <div class="form-group"><label class="form-label">Charges ($)</label><input type="number" step="0.01" name="charges" class="form-control" value="{{ old('charges',0) }}"></div>
                 <div class="form-group"><label class="form-label">Status *</label><select name="status" class="form-control form-select" required><option value="scheduled">Scheduled</option><option value="picked_up">Picked Up</option><option value="in_transit">In Transit</option><option value="delivered">Delivered</option></select></div>
             </div>
+
+            @include('components.location-fields', [
+                'prefix' => 'pickup',
+                'addressField' => 'pickup_location',
+                'addressLabel' => 'Pickup Address',
+                'addressPlaceholder' => 'Street address for pickup',
+                'sectionLabel' => 'Pickup Location',
+                'states' => $states,
+                'model' => null,
+            ])
+
+            @include('components.location-fields', [
+                'prefix' => 'delivery',
+                'addressField' => 'delivery_location',
+                'addressLabel' => 'Delivery Address',
+                'addressPlaceholder' => 'Street address for delivery',
+                'sectionLabel' => 'Delivery Location',
+                'states' => $states,
+                'model' => null,
+            ])
+
             <div class="grid grid-2">
                 <div class="form-group"><label class="form-label">Damage Notes (Before)</label><textarea name="damage_notes_before" class="form-control" placeholder="Pre-transport vehicle condition...">{{ old('damage_notes_before') }}</textarea></div>
                 <div class="form-group"><label class="form-label">Damage Notes (After)</label><textarea name="damage_notes_after" class="form-control" placeholder="Post-transport vehicle condition...">{{ old('damage_notes_after') }}</textarea></div>

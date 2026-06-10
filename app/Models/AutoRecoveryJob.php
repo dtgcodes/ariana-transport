@@ -8,7 +8,8 @@ class AutoRecoveryJob extends Model {
     protected $fillable = [
         'recovery_number','customer_id','vehicle_make','vehicle_model','vehicle_year','vehicle_color',
         'plate_number','vin','vehicle_vin_extra','tow_type','police_case_number','incident_state',
-        'recovery_location','incident_city','incident_county','pickup_date','destination','yard_id',
+        'recovery_location','incident_city','incident_county','pickup_date',
+        'destination','dest_city','dest_county','dest_state','yard_id',
         'lien_sale_date','storage_rate','storage_days','storage_charges',
         'driver_id','recovery_truck_id','charges','status','notes',
     ];

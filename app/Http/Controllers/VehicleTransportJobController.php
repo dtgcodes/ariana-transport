@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Helpers\USData;
 use App\Models\Customer;
 use App\Models\Driver;
 use App\Models\FleetVehicle;
@@ -32,7 +33,8 @@ class VehicleTransportJobController extends Controller
         $customers = Customer::where('status', 'active')->orderBy('customer_name')->get();
         $drivers = Driver::where('status', 'active')->orderBy('driver_name')->get();
         $vehicles = FleetVehicle::where('status', 'active')->orderBy('vehicle_number')->get();
-        return view('vehicle-transport-jobs.create', compact('jobNumber', 'customers', 'drivers', 'vehicles'));
+        $states = USData::states();
+        return view('vehicle-transport-jobs.create', compact('jobNumber', 'customers', 'drivers', 'vehicles', 'states'));
     }
 
     public function store(Request $request)
@@ -48,7 +50,13 @@ class VehicleTransportJobController extends Controller
             'vehicle_vin_extra'   => 'nullable|string',
             'registration_number' => 'nullable|string',
             'pickup_location'     => 'nullable|string',
+            'pickup_city'         => 'nullable|string',
+            'pickup_county'       => 'nullable|string',
+            'pickup_state'        => 'nullable|string|max:2',
             'delivery_location'   => 'nullable|string',
+            'delivery_city'       => 'nullable|string',
+            'delivery_county'     => 'nullable|string',
+            'delivery_state'      => 'nullable|string|max:2',
             'driver_id'           => 'nullable|exists:drivers,id',
             'fleet_vehicle_id'    => 'nullable|exists:fleet_vehicles,id',
             'charges'             => 'nullable|numeric|min:0',
@@ -72,7 +80,8 @@ class VehicleTransportJobController extends Controller
         $customers = Customer::where('status', 'active')->orderBy('customer_name')->get();
         $drivers = Driver::where('status', 'active')->orderBy('driver_name')->get();
         $vehicles = FleetVehicle::where('status', 'active')->orderBy('vehicle_number')->get();
-        return view('vehicle-transport-jobs.edit', compact('vehicleTransportJob', 'customers', 'drivers', 'vehicles'));
+        $states = USData::states();
+        return view('vehicle-transport-jobs.edit', compact('vehicleTransportJob', 'customers', 'drivers', 'vehicles', 'states'));
     }
 
     public function update(Request $request, VehicleTransportJob $vehicleTransportJob)
@@ -88,7 +97,13 @@ class VehicleTransportJobController extends Controller
             'vehicle_vin_extra'   => 'nullable|string',
             'registration_number' => 'nullable|string',
             'pickup_location'     => 'nullable|string',
+            'pickup_city'         => 'nullable|string',
+            'pickup_county'       => 'nullable|string',
+            'pickup_state'        => 'nullable|string|max:2',
             'delivery_location'   => 'nullable|string',
+            'delivery_city'       => 'nullable|string',
+            'delivery_county'     => 'nullable|string',
+            'delivery_state'      => 'nullable|string|max:2',
             'driver_id'           => 'nullable|exists:drivers,id',
             'fleet_vehicle_id'    => 'nullable|exists:fleet_vehicles,id',
             'charges'             => 'nullable|numeric|min:0',

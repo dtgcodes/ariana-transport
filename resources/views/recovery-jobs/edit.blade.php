@@ -28,17 +28,33 @@
                 <div class="form-group"><label class="form-label">Year</label><input type="text" name="vehicle_year" id="vehicle_year" class="form-control" value="{{ old('vehicle_year',$j->vehicle_year) }}"></div>
                 <div class="form-group"><label class="form-label">Color</label><input type="text" name="vehicle_color" id="vehicle_color" class="form-control" value="{{ old('vehicle_color',$j->vehicle_color) }}"></div>
                 <div class="form-group"><label class="form-label">Plate Number</label><input type="text" name="plate_number" class="form-control" value="{{ old('plate_number',$j->plate_number) }}"></div>
-                <div class="form-group"><label class="form-label">Incident State</label><select name="incident_state" class="form-control form-select"><option value="">Select State</option>@foreach($states as $abbr => $name)<option value="{{ $abbr }}" {{ old('incident_state',$j->incident_state)==$abbr?'selected':'' }}>{{ $abbr }} – {{ $name }}</option>@endforeach</select></div>
-                <div class="form-group" style="grid-column:span 3;"><label class="form-label">Vehicle Info (from VIN decode)</label><input type="text" name="vehicle_vin_extra" id="vehicle_vin_extra" class="form-control" value="{{ old('vehicle_vin_extra',$j->vehicle_vin_extra) }}" readonly></div>
+                <div class="form-group" style="grid-column:span 2;"><label class="form-label">Vehicle Info (from VIN decode)</label><input type="text" name="vehicle_vin_extra" id="vehicle_vin_extra" class="form-control" value="{{ old('vehicle_vin_extra',$j->vehicle_vin_extra) }}" readonly></div>
             </div>
-            <div style="font-size:11px;text-transform:uppercase;font-weight:700;color:#64748b;letter-spacing:.5px;margin:16px 0 12px;">Pickup / Towing Information</div>
+
+            @include('components.location-fields', [
+                'prefix' => 'incident',
+                'addressField' => 'recovery_location',
+                'addressLabel' => 'Pickup Address',
+                'addressPlaceholder' => 'Where was the vehicle picked up?',
+                'sectionLabel' => 'Pickup / Towing Location',
+                'states' => $states,
+                'model' => $j,
+            ])
             <div class="grid grid-3">
-                <div class="form-group"><label class="form-label">Pickup Location</label><input type="text" name="recovery_location" class="form-control" value="{{ old('recovery_location',$j->recovery_location) }}"></div>
                 <div class="form-group"><label class="form-label">Pickup Date</label><input type="date" name="pickup_date" class="form-control" value="{{ old('pickup_date',$j->pickup_date?->format('Y-m-d')) }}"></div>
                 <div class="form-group"><label class="form-label">Police Case Number</label><input type="text" name="police_case_number" class="form-control" value="{{ old('police_case_number',$j->police_case_number) }}"></div>
-                <div class="form-group"><label class="form-label">City</label><input type="text" name="incident_city" class="form-control" value="{{ old('incident_city',$j->incident_city) }}"></div>
-                <div class="form-group"><label class="form-label">County</label><input type="text" name="incident_county" class="form-control" value="{{ old('incident_county',$j->incident_county) }}"></div>
-                <div class="form-group"><label class="form-label">Destination (Drop-off Address)</label><input type="text" name="destination" class="form-control" value="{{ old('destination',$j->destination) }}"></div>
+            </div>
+
+            @include('components.location-fields', [
+                'prefix' => 'dest',
+                'addressField' => 'destination',
+                'addressLabel' => 'Destination Address',
+                'addressPlaceholder' => 'Impound lot / destination address',
+                'sectionLabel' => 'Destination / Drop-off Location',
+                'states' => $states,
+                'model' => $j,
+            ])
+            <div class="grid grid-3">
                 <div class="form-group">
                     <label class="form-label">Yard / Storage Location</label>
                     <select name="yard_id" class="form-control form-select">

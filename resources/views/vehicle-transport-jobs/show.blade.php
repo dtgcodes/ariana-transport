@@ -15,8 +15,12 @@
                 <div class="detail-row"><span class="detail-label">Registration</span><span class="detail-value">{{ $vehicleTransportJob->registration_number ?? '-' }}</span></div>
             </div>
             <div>
-                <div class="detail-row"><span class="detail-label">Pickup</span><span class="detail-value">{{ $vehicleTransportJob->pickup_location ?? '-' }}</span></div>
-                <div class="detail-row"><span class="detail-label">Delivery</span><span class="detail-value">{{ $vehicleTransportJob->delivery_location ?? '-' }}</span></div>
+                @php
+                    $pickupLine = collect([$vehicleTransportJob->pickup_location, $vehicleTransportJob->pickup_city, $vehicleTransportJob->pickup_county ? $vehicleTransportJob->pickup_county.' County' : null, $vehicleTransportJob->pickup_state])->filter()->implode(', ');
+                    $deliveryLine = collect([$vehicleTransportJob->delivery_location, $vehicleTransportJob->delivery_city, $vehicleTransportJob->delivery_county ? $vehicleTransportJob->delivery_county.' County' : null, $vehicleTransportJob->delivery_state])->filter()->implode(', ');
+                @endphp
+                <div class="detail-row"><span class="detail-label">Pickup</span><span class="detail-value">{{ $pickupLine ?: '-' }}</span></div>
+                <div class="detail-row"><span class="detail-label">Delivery</span><span class="detail-value">{{ $deliveryLine ?: '-' }}</span></div>
                 <div class="detail-row"><span class="detail-label">Driver</span><span class="detail-value">{{ $vehicleTransportJob->driver->driver_name ?? '-' }}</span></div>
                 <div class="detail-row"><span class="detail-label">Charges</span><span class="detail-value" style="font-weight:700;">${{ number_format($vehicleTransportJob->charges,2) }}</span></div>
                 <div class="detail-row"><span class="detail-label">Status</span><span class="detail-value"><span class="badge badge-{{ $vehicleTransportJob->status }}">{{ ucfirst(str_replace('_',' ',$vehicleTransportJob->status)) }}</span></span></div>

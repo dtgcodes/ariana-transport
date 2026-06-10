@@ -20,16 +20,17 @@
                 <div class="detail-row"><span class="detail-label">Plate Number</span><span class="detail-value">{{ $j->plate_number ?? '-' }}</span></div>
                 <div class="detail-row"><span class="detail-label">VIN</span><span class="detail-value">{{ $j->vin ?? '-' }}</span></div>
                 @if($j->vehicle_vin_extra)<div class="detail-row"><span class="detail-label">Vehicle Info</span><span class="detail-value" style="font-size:12px;color:#64748b;">{{ $j->vehicle_vin_extra }}</span></div>@endif
-                <div class="detail-row"><span class="detail-label">Incident State</span><span class="detail-value">{{ $j->incident_state ?? '-' }}</span></div>
                 @if($j->police_case_number)<div class="detail-row"><span class="detail-label">Police Case #</span><span class="detail-value" style="font-weight:700;">{{ $j->police_case_number }}</span></div>@endif
             </div>
             <div>
+                @php
+                    $pickupLine = collect([$j->recovery_location, $j->incident_city, $j->incident_county ? $j->incident_county.' County' : null, $j->incident_state])->filter()->implode(', ');
+                    $destLine = collect([$j->destination, $j->dest_city, $j->dest_county ? $j->dest_county.' County' : null, $j->dest_state])->filter()->implode(', ');
+                @endphp
                 <div style="font-size:11px;text-transform:uppercase;font-weight:700;color:#64748b;letter-spacing:.5px;margin:0 0 10px;">Pickup / Towing Information</div>
-                <div class="detail-row"><span class="detail-label">Pickup Location</span><span class="detail-value">{{ $j->recovery_location ?? '-' }}</span></div>
+                <div class="detail-row"><span class="detail-label">Pickup Location</span><span class="detail-value">{{ $pickupLine ?: '-' }}</span></div>
                 <div class="detail-row"><span class="detail-label">Pickup Date</span><span class="detail-value">{{ $j->pickup_date?->format('m/d/Y') ?? '-' }}</span></div>
-                <div class="detail-row"><span class="detail-label">City</span><span class="detail-value">{{ $j->incident_city ?? '-' }}</span></div>
-                <div class="detail-row"><span class="detail-label">County</span><span class="detail-value">{{ $j->incident_county ?? '-' }}</span></div>
-                <div class="detail-row"><span class="detail-label">Destination</span><span class="detail-value">{{ $j->destination ?? '-' }}</span></div>
+                <div class="detail-row"><span class="detail-label">Destination</span><span class="detail-value">{{ $destLine ?: '-' }}</span></div>
                 <div class="detail-row"><span class="detail-label">Yard / Storage Location</span><span class="detail-value">@if($j->yard)<a href="{{ route('yards.show',$j->yard) }}" style="color:#1d4ed8;">{{ $j->yard->name }}</a>@else - @endif</span></div>
 
                 <div style="font-size:11px;text-transform:uppercase;font-weight:700;color:#64748b;letter-spacing:.5px;margin:16px 0 10px;">Storage & Fees</div>
