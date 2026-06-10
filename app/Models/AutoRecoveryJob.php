@@ -6,16 +6,17 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class AutoRecoveryJob extends Model {
     use HasFactory, SoftDeletes;
     protected $fillable = [
-        'recovery_number','customer_id','vehicle_make','vehicle_model','vehicle_year',
-        'plate_number','vin','tow_type','police_case_number','incident_state',
-        'recovery_location','destination',
+        'recovery_number','customer_id','vehicle_make','vehicle_model','vehicle_year','vehicle_color',
+        'plate_number','vin','vehicle_vin_extra','tow_type','police_case_number','incident_state',
+        'recovery_location','incident_city','incident_county','pickup_date','destination','yard_id',
         'lien_sale_date','storage_rate','storage_days','storage_charges',
         'driver_id','recovery_truck_id','charges','status','notes',
     ];
 
-    protected $casts = ['lien_sale_date'=>'date'];
+    protected $casts = ['lien_sale_date'=>'date','pickup_date'=>'date'];
     public function customer(){ return $this->belongsTo(Customer::class); }
     public function driver(){ return $this->belongsTo(Driver::class); }
+    public function yard(){ return $this->belongsTo(Yard::class); }
     public function recoveryTruck(){ return $this->belongsTo(FleetVehicle::class,'recovery_truck_id'); }
     public function invoice(){ return $this->morphOne(Invoice::class,'job'); }
     public function documents(){ return $this->morphMany(Document::class,'documentable'); }

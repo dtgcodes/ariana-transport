@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\USData;
+use App\Models\SettingOption;
 use App\Models\Customer;
 use App\Models\Driver;
 use App\Models\FleetVehicle;
@@ -34,9 +35,9 @@ class ImportContainerJobController extends Controller
         $customers      = Customer::where('status', 'active')->orderBy('customer_name')->get();
         $drivers        = Driver::where('status', 'active')->orderBy('driver_name')->get();
         $vehicles       = FleetVehicle::where('status', 'active')->orderBy('vehicle_number')->get();
-        $ports          = USData::ports();
-        $steamshipLines = USData::steamshipLines();
-        $hazmatClasses  = USData::hazmatClasses();
+        $ports          = SettingOption::valuesFor('ports');
+        $steamshipLines = SettingOption::valuesFor('steamship_lines');
+        $hazmatClasses  = SettingOption::valuesFor('hazmat_classes');
         return view('import-jobs.create', compact('jobNumber', 'customers', 'drivers', 'vehicles', 'ports', 'steamshipLines', 'hazmatClasses'));
     }
 
@@ -92,9 +93,9 @@ class ImportContainerJobController extends Controller
         $customers      = Customer::where('status', 'active')->orderBy('customer_name')->get();
         $drivers        = Driver::where('status', 'active')->orderBy('driver_name')->get();
         $vehicles       = FleetVehicle::where('status', 'active')->orderBy('vehicle_number')->get();
-        $ports          = USData::ports();
-        $steamshipLines = USData::steamshipLines();
-        $hazmatClasses  = USData::hazmatClasses();
+        $ports          = SettingOption::valuesFor('ports');
+        $steamshipLines = SettingOption::valuesFor('steamship_lines');
+        $hazmatClasses  = SettingOption::valuesFor('hazmat_classes');
         return view('import-jobs.edit', compact('importJob', 'customers', 'drivers', 'vehicles', 'ports', 'steamshipLines', 'hazmatClasses'));
     }
 

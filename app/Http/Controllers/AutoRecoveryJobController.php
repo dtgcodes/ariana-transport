@@ -7,6 +7,7 @@ use App\Models\AutoRecoveryJob;
 use App\Models\Customer;
 use App\Models\Driver;
 use App\Models\FleetVehicle;
+use App\Models\Yard;
 use Illuminate\Http\Request;
 
 class AutoRecoveryJobController extends Controller
@@ -35,7 +36,8 @@ class AutoRecoveryJobController extends Controller
         $drivers        = Driver::where('status', 'active')->orderBy('driver_name')->get();
         $vehicles       = FleetVehicle::where('status', 'active')->orderBy('vehicle_number')->get();
         $states         = USData::states();
-        return view('recovery-jobs.create', compact('recoveryNumber', 'customers', 'drivers', 'vehicles', 'states'));
+        $yards          = Yard::where('status', 'active')->orderBy('name')->get();
+        return view('recovery-jobs.create', compact('recoveryNumber', 'customers', 'drivers', 'vehicles', 'states', 'yards'));
     }
 
     public function store(Request $request)
@@ -46,13 +48,19 @@ class AutoRecoveryJobController extends Controller
             'vehicle_make'       => 'nullable|string',
             'vehicle_model'      => 'nullable|string',
             'vehicle_year'       => 'nullable|string',
+            'vehicle_color'      => 'nullable|string',
             'plate_number'       => 'nullable|string',
             'vin'                => 'nullable|string|max:17',
+            'vehicle_vin_extra'  => 'nullable|string',
             'tow_type'           => 'nullable|in:consent_tow,police_ordered,ppi,accident,repo',
             'police_case_number' => 'nullable|string',
             'incident_state'     => 'nullable|string|max:2',
             'recovery_location'  => 'nullable|string',
+            'incident_city'      => 'nullable|string',
+            'incident_county'    => 'nullable|string',
+            'pickup_date'        => 'nullable|date',
             'destination'        => 'nullable|string',
+            'yard_id'            => 'nullable|exists:yards,id',
             'lien_sale_date'     => 'nullable|date',
             'storage_rate'       => 'nullable|numeric|min:0',
             'storage_days'       => 'nullable|integer|min:0',
@@ -83,7 +91,8 @@ class AutoRecoveryJobController extends Controller
         $drivers   = Driver::where('status', 'active')->orderBy('driver_name')->get();
         $vehicles  = FleetVehicle::where('status', 'active')->orderBy('vehicle_number')->get();
         $states    = USData::states();
-        return view('recovery-jobs.edit', compact('recoveryJob', 'customers', 'drivers', 'vehicles', 'states'));
+        $yards     = Yard::where('status', 'active')->orderBy('name')->get();
+        return view('recovery-jobs.edit', compact('recoveryJob', 'customers', 'drivers', 'vehicles', 'states', 'yards'));
     }
 
     public function update(Request $request, AutoRecoveryJob $recoveryJob)
@@ -94,13 +103,19 @@ class AutoRecoveryJobController extends Controller
             'vehicle_make'       => 'nullable|string',
             'vehicle_model'      => 'nullable|string',
             'vehicle_year'       => 'nullable|string',
+            'vehicle_color'      => 'nullable|string',
             'plate_number'       => 'nullable|string',
             'vin'                => 'nullable|string|max:17',
+            'vehicle_vin_extra'  => 'nullable|string',
             'tow_type'           => 'nullable|in:consent_tow,police_ordered,ppi,accident,repo',
             'police_case_number' => 'nullable|string',
             'incident_state'     => 'nullable|string|max:2',
             'recovery_location'  => 'nullable|string',
+            'incident_city'      => 'nullable|string',
+            'incident_county'    => 'nullable|string',
+            'pickup_date'        => 'nullable|date',
             'destination'        => 'nullable|string',
+            'yard_id'            => 'nullable|exists:yards,id',
             'lien_sale_date'     => 'nullable|date',
             'storage_rate'       => 'nullable|numeric|min:0',
             'storage_days'       => 'nullable|integer|min:0',

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Helpers\USData;
+use App\Models\SettingOption;
 use App\Models\FleetVehicle;
 use Illuminate\Http\Request;
 
@@ -28,7 +29,7 @@ class FleetVehicleController extends Controller
     public function create()
     {
         $states       = USData::states();
-        $vehicleTypes = USData::vehicleTypes();
+        $vehicleTypes = SettingOption::valuesFor('vehicle_types');
         return view('fleet-vehicles.create', compact('states', 'vehicleTypes'));
     }
 
@@ -64,7 +65,7 @@ class FleetVehicleController extends Controller
     public function edit(FleetVehicle $fleetVehicle)
     {
         $states       = USData::states();
-        $vehicleTypes = USData::vehicleTypes();
+        $vehicleTypes = SettingOption::valuesFor('vehicle_types');
         return view('fleet-vehicles.edit', compact('fleetVehicle', 'states', 'vehicleTypes'));
     }
 

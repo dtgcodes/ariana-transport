@@ -17,6 +17,8 @@ use App\Http\Controllers\MaintenanceRecordController;
 use App\Http\Controllers\ReportController;
 use App\Http\Controllers\PhotoController;
 use App\Http\Controllers\ImportExportController;
+use App\Http\Controllers\SettingOptionController;
+use App\Http\Controllers\YardController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -44,6 +46,7 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('import-jobs', ImportContainerJobController::class);
     Route::resource('vehicle-transport-jobs', VehicleTransportJobController::class);
     Route::resource('recovery-jobs', AutoRecoveryJobController::class);
+    Route::resource('yards', YardController::class);
 
     Route::resource('invoices', InvoiceController::class);
     Route::get('invoices/{invoice}/pdf', [InvoiceController::class, 'pdf'])->name('invoices.pdf');
@@ -52,6 +55,13 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::resource('payments', PaymentController::class);
 
     Route::resource('receipts', ReceiptController::class);
+
+    // ─── Dynamic Lists / Settings ─────────────────────────────────────────────
+    Route::get('settings/options', [SettingOptionController::class, 'index'])->name('settings.options.index');
+    Route::post('settings/options', [SettingOptionController::class, 'store'])->name('settings.options.store');
+    Route::put('settings/options/{option}', [SettingOptionController::class, 'update'])->name('settings.options.update');
+    Route::delete('settings/options/{option}', [SettingOptionController::class, 'destroy'])->name('settings.options.destroy');
+    Route::post('settings/options/seed-defaults', [SettingOptionController::class, 'seedDefaults'])->name('settings.options.seed');
     Route::get('receipts/{receipt}/pdf', [ReceiptController::class, 'pdf'])->name('receipts.pdf');
 
     Route::resource('documents', DocumentController::class);

@@ -14,8 +14,8 @@
         body{font-family:'Inter',system-ui,-apple-system,sans-serif;background:#f1f5f9;color:#334155}
         #sidebar{position:fixed;top:0;left:0;width:var(--sidebar-width);height:100vh;background:var(--sidebar-bg);overflow-y:auto;transition:transform 0.3s ease;z-index:1000;display:flex;flex-direction:column}
         #sidebar::-webkit-scrollbar{width:4px}#sidebar::-webkit-scrollbar-thumb{background:#334155;border-radius:4px}
-        .sidebar-logo{padding:20px 20px 16px;border-bottom:1px solid #1e293b;display:flex;align-items:center;gap:12px}
-        .logo-icon{width:40px;height:40px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center}
+        .sidebar-logo{padding:16px 20px;border-bottom:1px solid #1e293b;display:flex;align-items:center;gap:12px}
+        .logo-img{width:46px;height:46px;border-radius:10px;object-fit:cover;flex-shrink:0;box-shadow:0 0 0 2px rgba(59,130,246,.4)}
         .logo-text{color:#fff}.logo-text strong{display:block;font-size:13px;font-weight:700;line-height:1.2}
         .logo-text span{font-size:11px;color:#94a3b8}
         .sidebar-nav{flex:1;padding:12px 0}
@@ -111,7 +111,7 @@
 <body>
 <nav id="sidebar">
     <div class="sidebar-logo">
-        <div class="logo-icon"><i class="fas fa-truck" style="color:#fff;font-size:18px;"></i></div>
+        <img src="/logoarianatransport.jpg" alt="Logo" class="logo-img">
         <div class="logo-text">
             <strong>Ariana Towing</strong>
             <span>&amp; Transport ERP</span>
@@ -126,6 +126,7 @@
         <a href="{{ route('import-jobs.index') }}" class="nav-item {{ request()->routeIs('import-jobs.*') ? 'active' : '' }}"><i class="fas fa-boxes-stacked"></i> Import Containers</a>
         <a href="{{ route('vehicle-transport-jobs.index') }}" class="nav-item {{ request()->routeIs('vehicle-transport-jobs.*') ? 'active' : '' }}"><i class="fas fa-car-side"></i> Vehicle Transport</a>
         <a href="{{ route('recovery-jobs.index') }}" class="nav-item {{ request()->routeIs('recovery-jobs.*') ? 'active' : '' }}"><i class="fas fa-tow-truck"></i> Auto Recovery</a>
+        <a href="{{ route('yards.index') }}" class="nav-item {{ request()->routeIs('yards.*') ? 'active' : '' }}"><i class="fas fa-warehouse"></i> Yards / Storage</a>
 
         <div class="nav-section"><div class="nav-section-label">Finance</div></div>
         <a href="{{ route('invoices.index') }}" class="nav-item {{ request()->routeIs('invoices.*') ? 'active' : '' }}"><i class="fas fa-file-invoice-dollar"></i> Invoices</a>
@@ -140,6 +141,9 @@
 
         <div class="nav-section"><div class="nav-section-label">Analytics</div></div>
         <a href="{{ route('reports.index') }}" class="nav-item {{ request()->routeIs('reports.*') ? 'active' : '' }}"><i class="fas fa-chart-bar"></i> Reports</a>
+
+        <div class="nav-section"><div class="nav-section-label">System</div></div>
+        <a href="{{ route('settings.options.index') }}" class="nav-item {{ request()->routeIs('settings.*') ? 'active' : '' }}"><i class="fas fa-list-check"></i> Dynamic Lists</a>
     </div>
     <div class="sidebar-bottom">
         <div class="user-card">
